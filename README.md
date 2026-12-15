@@ -13,39 +13,34 @@ plugin starts for you: Workbench scripts cannot open WebSockets or sign with Ed2
 ## Each mapper, once
 
 Needed: Windows, Arma Reforger Tools, [Git](https://git-scm.com/download/win) and
-[Python 3.10 or newer](https://www.python.org/downloads/).
-
-The plugin goes **inside your mapping project**, at its root: Workbench only compiles
-scripts found in the project's own `Scripts` folder.
+[Python 3.10 or newer](https://www.python.org/downloads/). The default installation
+options are fine for both.
 
 1. In the Workbench launcher, create an empty project, then close Workbench.
-2. In a Command Prompt, pull the plugin into that project (`<repo>` is the address
-   of this repository). `git clone` refuses a folder that is not empty, hence:
+2. Open the project folder in File Explorer
+   (`Documents\My Games\ArmaReforgerWorkbench\addons\<your project>`). Click the
+   address bar, type `cmd` and press Enter. Paste this line in the black window, press
+   Enter, and close the window when it is done:
 
    ```
-   cd /d "%USERPROFILE%\Documents\My Games\ArmaReforgerWorkbench\addons\<your project>"
-   git init -b main
-   git remote add origin <repo>
-   git fetch origin
-   git checkout -t origin/main
-   Tools\setup.bat
+   git clone https://github.com/commando-kieffer/wb-collaborative-mapping.git
    ```
 
-   The last line installs the Python packages into `%USERPROFILE%\.ckcollab` and
-   prints your public key.
-3. Send the `ssh-ed25519 ...` line to the server administrator.
-4. Open the project, and in **Workbench > Options** tick **Enable net API**.
+3. Open the new `wb-collaborative-mapping` folder. Move its `Scripts` and `Tools`
+   folders into the project folder (one level up), then delete
+   `wb-collaborative-mapping`.
+4. Open the project in Workbench, and in **Workbench > Options** tick
+   **Enable net API**.
+5. In the World Editor, use **Plugins > CK Collab > My public key**. The first time,
+   this installs what the plugin needs: wait a minute and open the entry again. Your
+   key is then copied to the clipboard.
+6. Send the key to the server administrator.
 
-The plugin is then in the World Editor under **Plugins > CK Collab**.
+**To update:** close Workbench, delete `Tools` and `Scripts\WorkbenchGame\CKCollab`
+from the project, then do steps 2 and 3 again. Your key is kept.
 
-To update: `git pull` in the project folder, then restart Workbench. Git only tracks
-the plugin there, not your project's files.
-
-To print your key again, from the project folder:
-
-```
-"%USERPROFILE%\.ckcollab\venv\Scripts\python.exe" Tools\collab_client.py keygen
-```
+**If the key never appears:** check *Enable net API*, then double-click
+`Tools\start-client.bat`. If something is missing, its window says what.
 
 It is the only key the server accepts for CK Collab, not your SSH key for GitHub or
 for the VPS. The private part is `%USERPROFILE%\.ckcollab\id_ed25519`: never send it.

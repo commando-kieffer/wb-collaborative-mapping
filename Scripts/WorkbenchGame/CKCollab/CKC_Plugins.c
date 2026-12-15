@@ -460,9 +460,10 @@ class CKC_KeyPlugin : WorkbenchPlugin
 			return;
 		}
 
+		System.ExportToClipboard(key);
 		CKC_KeyDialog dialog = new CKC_KeyDialog();
 		dialog.m_sPublicKey = key;
-		Workbench.ScriptDialog(CKC_Tools.TITLE, "Your Ed25519 public key. The private key stays in %USERPROFILE%\\.ckcollab.", dialog);
+		Workbench.ScriptDialog(CKC_Tools.TITLE, "Your public key, copied to the clipboard. The private key stays in %USERPROFILE%\\.ckcollab.", dialog);
 	}
 }
 
