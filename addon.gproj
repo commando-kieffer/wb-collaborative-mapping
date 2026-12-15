@@ -1,8 +1,0 @@
-GameProject {
- ID "CKCollaborativeMapping"
- GUID "6B1D543A9AD755F8"
- TITLE "CK_Collaborative_Mapping"
- Dependencies {
-  "58D0FB3206B6F859"
- }
-}
