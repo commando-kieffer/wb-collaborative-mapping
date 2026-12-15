@@ -1,0 +1,5 @@
+__pycache__/
+# temporary handler scripts added by the Enfusion MCP server
+Scripts/WorkbenchGame/EnfusionMCP/
+# local test world
+Worlds/CKC_Test/
